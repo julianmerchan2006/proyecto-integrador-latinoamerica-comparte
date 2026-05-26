@@ -1,0 +1,434 @@
+/* ==========================================================================
+   1. ESTILOS ESTRUCTURALES DE CONTROL (PRESERVADOS)
+   ========================================================================== */
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 2px solid transparent;
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+  &:hover { border-color: var(--accent-border); }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+}
+
+.hero {
+  position: relative;
+  .base, .framework, .vite { inset-inline: 0; margin: 0 auto; }
+  .base { width: 170px; position: relative; z-index: 0; }
+  .framework, .vite { position: absolute; }
+  .framework { z-index: 1; top: 34px; height: 28px; transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4); }
+  .vite { z-index: 0; top: 107px; height: 26px; width: auto; transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8); }
+}
+
+#center {
+  display: flex; flex-direction: column; gap: 25px; place-content: center; place-items: center; flex-grow: 1;
+  @media (max-width: 1024px) { padding: 32px 20px 24px; gap: 18px; }
+}
+
+#next-steps {
+  display: flex; border-top: 1px solid var(--border); text-align: left;
+  & > div { flex: 1 1 0; padding: 32px; @media (max-width: 1024px) { padding: 24px 20px; } }
+  .icon { margin-bottom: 16px; width: 22px; height: 22px; }
+  @media (max-width: 1024px) { flex-direction: column; text-align: center; }
+}
+
+#docs { border-right: 1px solid var(--border); @media (max-width: 1024px) { border-right: none; border-bottom: 1px solid var(--border); } }
+
+#next-steps ul {
+  list-style: none; padding: 0; display: flex; gap: 8px; margin: 32px 0 0;
+  .logo { height: 18px; }
+  a {
+    color: var(--text-h); font-size: 16px; border-radius: 6px; background: var(--social-bg); display: flex; padding: 6px 12px; align-items: center; gap: 8px; text-decoration: none; transition: box-shadow 0.3s;
+    &:hover { box-shadow: var(--shadow); }
+    .button-icon { height: 18px; width: 18px; }
+  }
+  @media (max-width: 1024px) { margin-top: 20px; flex-wrap: wrap; justify-content: center; li { flex: 1 1 calc(50% - 8px); } a { width: 100%; justify-content: center; box-sizing: border-box; } }
+}
+
+#spacer { height: 88px; border-top: 1px solid var(--border); @media (max-width: 1024px) { height: 48px; } }
+.ticks {
+  position: relative; width: 100%;
+  &::before, &::after { content: ''; position: absolute; top: -4.5px; border: 5px solid transparent; }
+  &::before { left: 0; border-left-color: var(--border); }
+  &::after { right: 0; border-right-color: var(--border); }
+}
+
+/* ==========================================================================
+   2. HOME PAGE LAYOUT & FONDO DE PARTÍCULAS
+   ========================================================================== */
+.home-page {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 80% 20%, rgba(26, 36, 73, 0.6) 0%, rgba(10, 15, 30, 1) 100%);
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+.home-hero-section {
+  position: relative;
+  padding: 80px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+/* Contenedor dinámico de partículas */
+.hero-particles {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatParticle 8s infinite ease-in-out alternate;
+}
+
+/* Variaciones de posición y tamaño para las partículas */
+.particle-1 { width: 150px; height: 150px; top: 15%; left: 10%; animation-delay: 0s; }
+.particle-2 { width: 250px; height: 250px; top: 60%; right: 5%; animation-delay: 1.5s; background: radial-gradient(circle, rgba(147, 51, 234, 0.25) 0%, transparent 70%); }
+.particle-3 { width: 100px; height: 100px; top: 40%; left: 45%; animation-delay: 3s; }
+.particle-4 { width: 18px; height: 18px; top: 25%; right: 30%; background: #00d4ff; filter: blur(2px); animation-duration: 5s; }
+.particle-5 { width: 12px; height: 12px; top: 75%; left: 25%; background: #34d399; filter: blur(1px); animation-duration: 6s; }
+.particle-6 { width: 200px; height: 200px; top: -5%; right: 15%; animation-delay: 4.5s; }
+
+@keyframes floatParticle {
+  0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.4; }
+  100% { transform: translateY(-30px) scale(1.1) rotate(18deg); opacity: 0.7; }
+}
+
+/* ==========================================================================
+   3. TEXTOS Y SECCIONES ANIMADAS (HEADER)
+   ========================================================================== */
+.home-hero-content {
+  max-width: 1100px;
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.home-hero-content--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-headers {
+  margin-bottom: 40px;
+}
+
+.public-badge {
+  display: inline-block;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: #00d4ff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.1);
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  margin: 0 auto 12px;
+  max-width: 850px;
+}
+
+/* Efecto de destello controlado en el título */
+.text-glow {
+  text-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+}
+
+.public-subtitle {
+  font-size: 1.6rem;
+  color: #94a3b8;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   4. CONTROLADOR DE PORTALES DE PAÍSES (RECIADRE PREMIUM INTERACTIVO)
+   ========================================================================== */
+.home-countries-section {
+  margin: 45px auto;
+}
+
+.home-countries-label {
+  font-size: 0.9rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.home-countries-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+/* Tarjeta base estilizada como rectángulo Glassmorphic */
+.home-country-bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 210px;
+  height: 125px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+/* Contenedor interno de la bandera */
+.home-country-flag-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 28px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  margin-bottom: 8px;
+  transition: transform 0.3s ease;
+}
+
+.home-country-flag {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Código del país destacado */
+.home-country-code {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  transition: color 0.3s ease;
+}
+
+/* Nombre secundario inferior */
+.home-country-name {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+  transition: color 0.3s ease;
+}
+
+/* Indicador de estado activo (Punto neón inferior) */
+.home-country-active-dot {
+  position: absolute;
+  bottom: 8px;
+  width: 6px;
+  height: 6px;
+  background-color: #00d4ff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff;
+}
+
+/* ── INTERACCIONES DE LAS TARJETAS (HOVER & ACTIVE STATES) ── */
+
+/* Comportamiento al pasar el ratón */
+.home-country-bubble:hover, 
+.home-country-bubble--hovered {
+  transform: translateY(-8px);
+  background: rgba(20, 30, 65, 0.75);
+  border-color: rgba(0, 212, 255, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 212, 255, 0.25);
+}
+
+.home-country-bubble:hover .home-country-flag-wrap {
+  transform: scale(1.1);
+}
+
+.home-country-bubble:hover .home-country-code {
+  color: #00d4ff;
+}
+
+/* Estado activo / seleccionado en LocalStorage */
+.home-country-bubble--active {
+  background: rgba(16, 37, 75, 0.8);
+  border-color: #00d4ff;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.home-country-bubble--active .home-country-code {
+  color: #00d4ff;
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+.home-country-bubble--active .home-country-name {
+  color: #e2e8f0;
+}
+
+/* ==========================================================================
+   5. BOTONES DE ACCIÓN DINÁMICOS (CTA ROW)
+   ========================================================================== */
+.home-cta-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.home-cta-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Botón Principal (Ver Noticias) - Sólido Cyan */
+.home-cta-primary {
+  background: #00d4ff;
+  color: #0a0f1e;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+}
+
+.home-cta-primary:hover {
+  background: #ffffff;
+  color: #0a0f1e;
+  box-shadow: 0 6px 25px rgba(255, 255, 255, 0.4);
+  transform: translateY(-3px);
+}
+
+/* Botón Secundario (Testimonios) - Cristal Transp */
+.home-cta-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+}
+
+.home-cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-3px);
+}
+
+/* Botón Outline (Solicitudes) - Borde Fino Cyan */
+.home-cta-outline {
+  background: transparent;
+  color: #00d4ff;
+  border: 2px solid #00d4ff;
+  box-shadow: inset 0 0 0 rgba(0, 212, 255, 0);
+}
+
+.home-cta-outline:hover {
+  background: rgba(0, 212, 255, 0.08);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   6. DESCRIPCIÓN DE CIERRE & PANEL DE ESTADÍSTICAS
+   ========================================================================== */
+.home-hero-description {
+  font-size: 1.15rem;
+  color: #94a3b8;
+  max-width: 650px;
+  margin: 50px auto 0;
+  line-height: 1.6;
+}
+
+.home-stats-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 12, 24, 0.8);
+  padding: 50px 20px;
+  position: relative;
+  z-index: 3;
+}
+
+.home-stats-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.home-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 160px;
+}
+.home-stat-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.home-stat-label {
+  font-size: 0.9rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Clases auxiliares para retrasar animaciones */
+.header-animado {
+  animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-retraso-1 {
+  animation: fadeUpIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  opacity: 0;
+}
+
+@keyframes fadeUpIn {
+  0% { opacity: 0; transform: translateY(25px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   7. RESPONSIVE DESIGN (BREAKPOINTS)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.3rem; }
+  .public-subtitle { font-size: 1.1rem; }
+  .home-stats-grid { gap: 30px; }
+  .home-country-bubble { width: 45%; height: 115px; }
+}
+
